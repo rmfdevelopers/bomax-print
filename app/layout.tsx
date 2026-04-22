@@ -1,16 +1,21 @@
-import type { Metadata } from "next";
-import { Space_Mono } from "next/font/google";
-import "./globals.css";
+import './globals.css';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 
-const spaceMono = Space_Mono({ 
-  weight: ["400", "700"],
-  subsets: ["latin"], 
-  variable: "--font-heading" 
+const jakarta = Plus_Jakarta_Sans({ 
+  subsets: ['latin'], 
+  variable: '--font-heading',
+  weight: ['400', '500', '600', '700', '800']
 });
 
-export const metadata: Metadata = {
-  title: "Bomax Print | Technical Print Engineering",
-  description: "Lagos-based print engineering specialists providing high-precision packaging and brand identity.",
+const jakartaBody = Plus_Jakarta_Sans({ 
+  subsets: ['latin'], 
+  variable: '--font-body',
+  weight: ['400', '500']
+});
+
+export const metadata = {
+  title: 'Bomax Print | Premium Printing & Packaging Lagos',
+  description: 'Lagos premier partner for custom packaging and digital print excellence.',
 };
 
 export default function RootLayout({
@@ -20,7 +25,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${spaceMono.variable} ${spaceMono.variable} font-sans`}>
+      <body className={`${jakarta.variable} ${jakartaBody.variable} font-sans bg-primary text-accent`}>
         {children}
       </body>
     </html>

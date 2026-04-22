@@ -5,9 +5,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "var(--primary)",
-        secondary: "var(--secondary)",
-        accent: "var(--accent)"
+        primary: "#FAFAFA",
+        secondary: "#D27D7D",
+        accent: "#4A5568"
       },
       fontFamily: {
         heading: ["var(--font-heading)"],
