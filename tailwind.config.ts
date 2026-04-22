@@ -5,16 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#FAFAFA",
-        secondary: "#D27D7D",
-        accent: "#4A5568"
+        primary: "#E63946",
+        secondary: "#121212",
+        accent: "#F1FAEE",
       },
       fontFamily: {
         heading: ["var(--font-heading)"],
-        sans: ["var(--font-body)"]
-      }
-    }
+        sans: ["var(--font-body)"],
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 };
 export default config;

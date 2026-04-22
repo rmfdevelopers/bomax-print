@@ -1,21 +1,16 @@
+import { Montserrat } from 'next/font/google';
 import './globals.css';
-import { Plus_Jakarta_Sans } from 'next/font/google';
 
-const jakarta = Plus_Jakarta_Sans({ 
+const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-body' });
+const montserratHeading = Montserrat({ 
   subsets: ['latin'], 
-  variable: '--font-heading',
-  weight: ['400', '500', '600', '700', '800']
-});
-
-const jakartaBody = Plus_Jakarta_Sans({ 
-  subsets: ['latin'], 
-  variable: '--font-body',
-  weight: ['400', '500']
+  weight: ['700', '900'],
+  variable: '--font-heading' 
 });
 
 export const metadata = {
-  title: 'Bomax Print | Premium Printing & Packaging Lagos',
-  description: 'Lagos premier partner for custom packaging and digital print excellence.',
+  title: 'Bomax Print | Precision in Every Print',
+  description: 'Lagos premier destination for smart printing, high-end packaging, and digital branding solutions.',
 };
 
 export default function RootLayout({
@@ -25,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${jakarta.variable} ${jakartaBody.variable} font-sans bg-primary text-accent`}>
+      <body className={`${montserrat.variable} ${montserratHeading.variable} font-sans`}>
         {children}
       </body>
     </html>
