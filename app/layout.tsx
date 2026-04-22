@@ -1,16 +1,15 @@
 import { Montserrat } from 'next/font/google';
-import './globals.css';
+import "./globals.css";
 
-const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-body' });
-const montserratHeading = Montserrat({ 
+const montserrat = Montserrat({ 
   subsets: ['latin'], 
-  weight: ['700', '900'],
-  variable: '--font-heading' 
+  variable: '--font-heading',
+  weight: ['300', '400', '500', '700', '900']
 });
 
 export const metadata = {
-  title: 'Bomax Print | Precision in Every Print',
-  description: 'Lagos premier destination for smart printing, high-end packaging, and digital branding solutions.',
+  title: "Bomax Print | High-End Custom Packaging Lagos",
+  description: "Lagos' premier destination for precision digital printing and custom packaging solutions.",
 };
 
 export default function RootLayout({
@@ -20,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${montserrat.variable} ${montserratHeading.variable} font-sans`}>
+      <body className={`${montserrat.variable} ${montserrat.variable} font-sans bg-primary text-white`}>
         {children}
       </body>
     </html>

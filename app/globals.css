@@ -3,38 +3,52 @@
 @tailwind utilities;
 
 :root {
-  --primary: #E63946;
-  --secondary: #121212;
-  --accent: #F1FAEE;
+  --primary: #1A1A1A;
+  --secondary: #FFFFFF;
+  --accent: #C2185B;
+  --pebble: #F4F4F4;
 }
 
-html { scroll-behavior: smooth; }
-body { overflow-x: hidden; font-family: var(--font-body); background: #000000; color: white; }
-h1,h2,h3,h4 { font-family: var(--font-heading); }
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  background: var(--primary);
+  color: white;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-@keyframes drift { from { background-position: 0 0; } to { background-position: 60px 60px; } }
-@keyframes pulse-glow { 0%,100% { box-shadow: 0 0 20px var(--primary); } 50% { box-shadow: 0 0 50px var(--primary); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
 @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes rotateFade { from { opacity: 0; transform: rotate(6deg) scale(0.75); } to { opacity: 1; transform: rotate(0deg) scale(1); } }
 
 .animate-fadeIn { animation: fadeIn 0.8s ease-out forwards; }
 .animate-slideUp { animation: slideUp 0.8s ease-out forwards; }
 .animate-scaleIn { animation: scaleIn 0.5s ease-out forwards; }
 .animate-float { animation: float 6s ease-in-out infinite; }
-.animate-glow { animation: pulse-glow 2s ease-in-out infinite; }
 .animate-slide-left { animation: slide-left 40s linear infinite; }
-.animate-rotateFade { animation: rotateFade 0.6s ease-out forwards; }
-.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 
-.bg-grid-white {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pebble-card {
+  background-color: var(--pebble);
+  border-radius: 2rem;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }

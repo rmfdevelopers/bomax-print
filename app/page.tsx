@@ -1,56 +1,34 @@
 'use client';
 
-// DESIGN DECISIONS:
-// Layout Energy: bold
-// Depth Treatment: textured
-// Divider Style: D-GRID
-// Typography Personality: oversized
-
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { 
   Package, 
+  PenTool, 
   Printer, 
-  Palette, 
   Gift, 
-  ShieldCheck, 
-  CheckCircle, 
-  Zap, 
-  Menu, 
-  X, 
-  Mail, 
   Phone, 
-  MapPin, 
   Instagram, 
-  ArrowRight, 
-  Loader2, 
+  Mail, 
+  MapPin, 
+  Layers, 
+  Sliders, 
+  Zap, 
   CheckCheck, 
-  ImageOff 
+  Loader2, 
+  ArrowRight, 
+  ImageOff,
+  Menu,
+  X
 } from 'lucide-react';
 
-const BRAND = {
-  name: "Bomax Print",
-  tagline: "Precision in Every Print",
-  description: "Lagos' premier destination for smart printing, high-end packaging, and digital branding solutions where technology meets craft.",
-  industry: "Printing & Branding",
-  region: "Nigeria",
-  currency: "₦",
-  bn: "BN 7841896"
-};
+// DESIGN DECISIONS:
+// Layout Energy: editorial
+// Depth Treatment: layered
+// Divider Style: D-RULE
+// Typography Personality: refined
 
-const IMAGES = {
-  hero: "https://picsum.photos/seed/bomax-hero/1920/1080",
-  products: [
-    "https://picsum.photos/seed/services2/800/600",
-    "https://picsum.photos/seed/services3/800/600",
-    "https://picsum.photos/seed/services4/800/600",
-    "https://picsum.photos/seed/services5/800/600",
-    "https://picsum.photos/seed/services6/800/600",
-    "https://picsum.photos/seed/services7/800/600"
-  ]
-};
-
-// --- Custom Hooks ---
+// --- Hooks ---
 
 const useScrollReveal = (threshold = 0.15) => {
   const ref = useRef<HTMLElement>(null);
@@ -66,19 +44,6 @@ const useScrollReveal = (threshold = 0.15) => {
   return { ref, isVisible };
 };
 
-const useTypewriter = (text: string, speed = 55) => {
-  const [display, setDisplay] = useState('');
-  useEffect(() => {
-    let i = 0;
-    const timer = setInterval(() => {
-      if (i < text.length) { setDisplay(prev => prev + text.charAt(i)); i++; }
-      else clearInterval(timer);
-    }, speed);
-    return () => clearInterval(timer);
-  }, [text, speed]);
-  return display;
-};
-
 // --- Components ---
 
 function SafeImage({ src, alt, fill, width, height, className, priority }: {
@@ -88,305 +53,83 @@ function SafeImage({ src, alt, fill, width, height, className, priority }: {
   const [error, setError] = useState(false);
   if (error) {
     return (
-      <div className={`flex items-center justify-center bg-gradient-to-br from-secondary to-primary/20 ${className}`}>
-        <ImageOff size={28} className="text-white/20" />
+      <div className={`flex items-center justify-center bg-[#222] ${className}`}>
+        <ImageOff size={24} className="text-white/10" />
       </div>
     );
   }
   return (
-    <Image src={src} alt={alt} fill={fill}
+    <Image 
+      src={src} alt={alt} fill={fill}
       width={!fill ? (width ?? 800) : undefined}
       height={!fill ? (height ?? 600) : undefined}
       className={className} priority={priority}
-      onError={() => setError(true)} />
+      onError={() => setError(true)} 
+    />
   );
 }
 
-const Divider = () => (
-  <div className="py-10 border-y border-white/10 bg-black/20">
-    <div className="max-w-5xl mx-auto flex flex-wrap justify-center gap-8 px-4">
-      {['Precision', 'Craft', 'Impact', 'Trust', 'Technology'].map((word, i) => (
-        <div key={i} className="flex items-center gap-3 text-white/30 text-[10px] font-mono tracking-[0.3em] uppercase">
-          <div className="w-1 h-1 rounded-full bg-primary" />
-          {word}
-        </div>
-      ))}
-    </div>
-  </div>
-);
-
-const Nav = () => {
+const Navbar = ({ brand, links }: { brand: any, links: any[] }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  
+  const [mobileMenu, setMobileMenu] = useState(false);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <>
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-secondary/95 backdrop-blur-xl border-b border-white/5 py-4' : 'bg-transparent py-8'}`}>
-        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <a href="#hero" className="flex items-center gap-2 group">
-            <div className="bg-primary px-2 py-1 text-black font-black text-2xl tracking-tighter transition-transform group-hover:-rotate-2">BOMAX</div>
-          </a>
-          
-          <div className="hidden md:flex items-center gap-10">
-            {['Services', 'Showcase', 'About', 'Contact'].map(link => (
-              <a key={link} href={`#${link.toLowerCase()}`} className="text-sm font-bold uppercase tracking-widest text-white/70 hover:text-primary transition-colors">
-                {link}
-              </a>
-            ))}
-            <a href="#contact" className="bg-primary text-black px-6 py-2.5 rounded-none font-black text-xs uppercase tracking-tighter hover:brightness-110 transition-all">
-              Consult an Expert
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      scrolled ? 'bg-primary/95 backdrop-blur-xl py-4 shadow-2xl' : 'bg-transparent py-6'
+    }`}>
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <a href="#hero" className="flex items-center gap-2">
+          <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center font-black text-white text-xl">B</div>
+          <span className="font-heading font-black text-xl tracking-tighter uppercase">{brand.name}</span>
+        </a>
+
+        <div className="hidden md:flex items-center gap-10">
+          {links.map((link: any) => (
+            <a key={link.name} href={link.href} className="text-xs font-bold uppercase tracking-widest text-white/70 hover:text-accent transition-colors">
+              {link.name}
             </a>
-          </div>
-
-          <button onClick={() => setIsOpen(true)} className="md:hidden text-white">
-            <Menu size={32} />
-          </button>
+          ))}
+          <a href="#contact" className="bg-white text-black px-6 py-2.5 rounded-full font-black text-xs uppercase tracking-tighter hover:bg-accent hover:text-white transition-all">
+            Get Quote
+          </a>
         </div>
-      </nav>
 
-      <div className={`fixed inset-0 z-[60] bg-secondary transition-transform duration-500 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-        <div className="flex flex-col h-full p-8">
-          <div className="flex justify-between items-center mb-16">
-            <div className="bg-primary px-2 py-1 text-black font-black text-2xl">BOMAX</div>
-            <button onClick={() => setIsOpen(false)} className="text-white"><X size={32} /></button>
-          </div>
-          <div className="flex flex-col gap-8">
-            {['Services', 'Showcase', 'About', 'Contact'].map(link => (
-              <a key={link} href={`#${link.toLowerCase()}`} onClick={() => setIsOpen(false)} className="text-4xl font-black uppercase tracking-tighter text-white hover:text-primary transition-colors">
-                {link}
-              </a>
-            ))}
-          </div>
-          <div className="mt-auto border-t border-white/10 pt-8">
-            <p className="text-white/40 text-sm uppercase tracking-widest mb-4">Lagos, Nigeria</p>
-            <a href="mailto:contact@bomaxprint.com" className="text-xl font-bold text-primary">Precision in Every Print</a>
-          </div>
-        </div>
+        <button className="md:hidden text-white" onClick={() => setMobileMenu(true)}>
+          <Menu size={28} />
+        </button>
       </div>
-    </>
-  );
-};
 
-// --- Page Sections ---
-
-const Hero = () => {
-  const typedText = useTypewriter("The New Era of Smart Printing.");
-  return (
-    <section id="hero" className="min-h-screen flex flex-col justify-center bg-black px-6 overflow-hidden relative">
-      <div className="absolute inset-0 bg-grid-white opacity-20 pointer-events-none" />
-      <div className="absolute top-1/4 -right-20 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto w-full pt-20">
-        <h1 className="font-heading text-[12vw] md:text-[9vw] font-black text-white leading-[0.85] tracking-tighter">
-          {typedText}<span className="text-primary animate-pulse">_</span>
-        </h1>
-        <div className="mt-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-10 border-t border-white/10 pt-10">
-          <div className="max-w-xl">
-            <p className="text-white/50 text-xl md:text-2xl leading-tight">
-              Lagos-based precision engineering meets high-end digital branding. We redefine excellence across every substrate.
-            </p>
-            <div className="mt-6 flex gap-6 text-[10px] font-mono tracking-[0.2em] text-primary/60 uppercase">
-              <span>Smart Packaging</span>
-              <span>•</span>
-              <span>Brand Systems</span>
-              <span>•</span>
-              <span>Souvenirs</span>
-            </div>
+      {/* Mobile Sidebar */}
+      <div className={`fixed inset-0 z-[60] bg-primary transition-transform duration-500 ${mobileMenu ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="p-6 flex justify-between items-center border-b border-white/5">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-accent rounded flex items-center justify-center font-black text-white">B</div>
+            <span className="font-heading font-black text-lg uppercase tracking-tighter">{brand.name}</span>
           </div>
-          <a href="#contact" className="bg-primary text-black px-12 py-5 font-black text-lg
-            shadow-[8px_8px_0px_rgba(255,255,255,0.1)]
-            hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_rgba(255,255,255,0.1)]
-            transition-all duration-200 shrink-0 uppercase tracking-tighter">
-            Consult an Expert
+          <button onClick={() => setMobileMenu(false)}><X size={32} /></button>
+        </div>
+        <div className="flex flex-col p-10 gap-8">
+          {links.map((link: any) => (
+            <a key={link.name} href={link.href} onClick={() => setMobileMenu(false)} className="text-4xl font-black uppercase tracking-tighter text-white hover:text-accent">
+              {link.name}
+            </a>
+          ))}
+          <a href="#contact" onClick={() => setMobileMenu(false)} className="mt-4 bg-accent text-white p-6 rounded-2xl font-black text-xl text-center uppercase">
+            Start Your Project
           </a>
         </div>
       </div>
-    </section>
+    </nav>
   );
 };
 
-const Features = () => {
-  const { ref, isVisible } = useScrollReveal();
-  const features = [
-    { title: "Smart Packaging", desc: "Custom engineering for structural integrity and shelf-appeal.", icon: Package },
-    { title: "Digital Precision", desc: "High-fidelity color matching and sharp detail on every substrate.", icon: Printer },
-    { title: "Creative Design", desc: "Expert visual strategy to bring your brand identity to life.", icon: Palette },
-    { title: "Branded Souvenirs", desc: "Customized high-impact merchandise for events and gifts.", icon: Gift }
-  ];
-
-  return (
-    <section id="services" ref={ref} className="py-28 px-6 bg-secondary/50 border-y border-white/5">
-      <div className="max-w-7xl mx-auto">
-        <div className={`mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="font-heading text-6xl font-black text-white leading-none">Our Printing Ecosystem</h2>
-          <p className="text-primary mt-4 font-mono uppercase tracking-[0.3em] text-xs">Modern solutions for ambitious brands</p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {features.map((f, i) => (
-            <div key={i} 
-              style={{ transitionDelay: `${i * 120}ms` }}
-              className={`p-8 bg-white/5 border border-white/5 hover:border-primary/40 group transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
-              <div className="w-14 h-14 bg-primary/10 flex items-center justify-center mb-10 group-hover:bg-primary transition-colors duration-500">
-                <f.icon className="text-primary group-hover:text-black transition-colors" size={28} />
-              </div>
-              <h3 className="font-heading text-2xl font-black text-white mb-4 group-hover:text-primary transition-colors">{f.title}</h3>
-              <p className="text-white/40 leading-relaxed text-sm">{f.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Gallery = () => {
-  const { ref, isVisible } = useScrollReveal();
-  return (
-    <section id="showcase" ref={ref} className="py-28 px-6 bg-black">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-          <h2 className={`font-heading text-6xl font-black text-white transition-all duration-700 ${isVisible ? 'opacity-100 skew-y-0' : 'opacity-0 skew-y-3'}`}>Product Showcase</h2>
-          <p className="text-white/40 max-w-xs font-medium italic">A high-contrast look at our latest precision work, from Lagos to the world.</p>
-        </div>
-        
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-          {IMAGES.products.map((src, i) => (
-            <div key={i} 
-              className={`break-inside-avoid relative overflow-hidden group transition-all duration-1000 ${isVisible ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'}`}
-              style={{ transitionDelay: `${i * 150}ms` }}>
-              <SafeImage src={src} alt="Showcase Item" className="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const About = () => {
-  const { ref, isVisible } = useScrollReveal();
-  const stats = [
-    { number: BRAND.bn, label: "Registered Business", icon: ShieldCheck },
-    { number: "500+", label: "Projects Delivered", icon: CheckCircle },
-    { number: "24hr", label: "Rapid Response", icon: Zap }
-  ];
-
-  return (
-    <section id="about" ref={ref} className="py-28 px-6 bg-primary/5 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
-        <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-20'}`}>
-          <h2 className="font-heading text-6xl font-black text-white mb-8">Built on Trust</h2>
-          <p className="text-white/60 text-xl leading-relaxed mb-10">
-            Bomax Print combines technical expertise with a commitment to quality that is verified and reliable. We are dedicated to providing the Nigerian market with international printing standards.
-          </p>
-          <div className="inline-flex items-center gap-3 bg-primary text-black font-black px-6 py-3 rounded-none uppercase text-sm tracking-tighter">
-            <ShieldCheck size={20} />
-            Verified Excellence
-          </div>
-          <p className="mt-6 text-white/30 text-xs font-mono">Sharp delivery, nationwide.</p>
-        </div>
-        
-        <div className="grid gap-6">
-          {stats.map((s, i) => (
-            <div key={i} 
-              style={{ transitionDelay: `${300 + i * 150}ms` }}
-              className={`flex items-center gap-6 p-8 bg-white/5 border border-white/10 transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-20'}`}>
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                <s.icon className="text-primary" size={32} />
-              </div>
-              <div>
-                <p className="text-3xl font-black text-white tracking-tight leading-none">{s.number}</p>
-                <p className="text-white/40 text-xs font-bold uppercase tracking-widest mt-1">{s.label}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Products = () => {
-  const { ref, isVisible } = useScrollReveal();
-  const products = [
-    { name: "Luxury Rigid Packaging", desc: "Premium magnetic-closure boxes for high-end retail and gifting.", price: "₦15,500", img: IMAGES.products[0] },
-    { name: "Corporate Brand Kits", desc: "Unified business cards, letterheads, and folders with spot UV finishes.", price: "₦12,000", img: IMAGES.products[1] },
-    { name: "Branded Souvenirs", desc: "Smart-modern corporate gifts that keep your brand in mind.", price: "₦4,500", img: IMAGES.products[2] }
-  ];
-
-  return (
-    <section id="featured" ref={ref} className="py-28 bg-secondary overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 mb-16">
-        <h2 className="font-heading text-6xl font-black text-white">Featured Solutions</h2>
-      </div>
-      
-      <div className={`flex gap-6 overflow-x-auto pb-12 px-6 snap-x snap-mandatory scrollbar-hide transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
-        {products.map((p, i) => (
-          <div key={i} className="snap-start shrink-0 w-[300px] md:w-[450px] group">
-            <div className="relative h-[500px] overflow-hidden mb-8 border border-white/5">
-              <SafeImage src={p.img} alt={p.name} fill className="object-cover group-hover:scale-110 transition-transform duration-1000" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
-              <div className="absolute bottom-8 left-8 right-8">
-                <span className="text-primary font-black text-4xl block mb-2">{p.price}</span>
-                <h3 className="font-heading text-2xl font-black text-white uppercase tracking-tighter leading-none">{p.name}</h3>
-              </div>
-            </div>
-            <p className="text-white/40 text-sm leading-relaxed pr-10">{p.desc}</p>
-            <a href="#contact" className="inline-flex items-center gap-2 mt-6 text-primary font-black text-sm uppercase tracking-widest border-b-2 border-primary/20 pb-1 hover:border-primary transition-all">
-              Order Now <ArrowRight size={16} />
-            </a>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-};
-
-const Testimonials = () => {
-  const { ref, isVisible } = useScrollReveal();
-  const items = [
-    { name: "Olumide Adebayo", text: "The packaging quality for my tech startup was world-class. Bomax truly understands precision.", role: "CEO, Vento Tech" },
-    { name: "Chioma Okafor", text: "Fastest turnaround time in Lagos for luxury branded souvenirs. Highly recommended.", role: "Marketing Director" }
-  ];
-
-  return (
-    <section ref={ref} className="py-28 px-6 bg-black relative">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-heading text-5xl font-black text-white mb-20 uppercase tracking-tighter">Client Feedback</h2>
-        <div className="space-y-12">
-          {items.map((t, i) => (
-            <div key={i} 
-              style={{ transitionDelay: `${i * 150}ms` }}
-              className={`relative py-12 px-10 border border-white/5 bg-white/[0.02] transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-10 blur-sm'}`}>
-              <p className="text-white/80 text-2xl md:text-3xl font-medium leading-tight mb-10 italic">&ldquo;{t.text}&rdquo;</p>
-              <div className="flex items-center justify-center gap-4">
-                <div className="w-12 h-12 bg-primary flex items-center justify-center text-black font-black text-xl">
-                  {t.name.charAt(0)}
-                </div>
-                <div className="text-left">
-                  <p className="font-black text-white uppercase tracking-tighter">{t.name}</p>
-                  <p className="text-primary text-xs font-mono uppercase tracking-widest">{t.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Contact = () => {
-  const { ref, isVisible } = useScrollReveal();
+const ContactForm = ({ accent }: { accent: string }) => {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -397,117 +140,335 @@ const Contact = () => {
     setTimeout(() => { setLoading(false); setSent(true); }, 1500);
   };
 
-  return (
-    <section id="contact" ref={ref} className="py-32 px-6 bg-primary">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
-        <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="font-heading text-7xl md:text-[8vw] font-black text-black leading-[0.8] tracking-tighter mb-10">Consult an Expert</h2>
-          <div className="space-y-6">
-            <div className="flex items-center gap-4 text-black/80 font-black text-xl uppercase tracking-tighter">
-              <Phone size={24} /> 234 814 723 5952
-            </div>
-            <div className="flex items-center gap-4 text-black/80 font-black text-xl uppercase tracking-tighter">
-              <Mail size={24} /> hello@bomaxprint.com
-            </div>
-            <div className="flex items-center gap-4 text-black/80 font-black text-xl uppercase tracking-tighter">
-              <MapPin size={24} /> Lagos, Nigeria
-            </div>
-          </div>
-          <div className="mt-12 flex gap-6">
-            <Instagram className="text-black hover:scale-110 transition-transform cursor-pointer" size={32} />
-          </div>
+  if (sent) {
+    return (
+      <div className="pebble-card p-12 text-center flex flex-col items-center justify-center min-h-[400px]">
+        <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mb-6 text-accent">
+          <CheckCheck size={40} />
         </div>
-
-        <div className={`relative transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
-          {sent ? (
-            <div className="bg-secondary p-12 text-center animate-scaleIn border border-white/10 shadow-2xl">
-              <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mb-6 mx-auto">
-                <CheckCheck size={40} className="text-black" />
-              </div>
-              <h3 className="font-heading text-3xl font-black text-white mb-3">Request Received</h3>
-              <p className="text-white/60 max-w-sm mx-auto">Our specialists will review your print specifications and contact you shortly.</p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="bg-secondary p-10 shadow-2xl border border-white/5">
-              <h3 className="font-heading text-2xl font-black text-white mb-8 uppercase tracking-tighter">Project Briefing</h3>
-              <div className="space-y-4">
-                {['name', 'email', 'phone'].map(field => (
-                  <input key={field}
-                    type={field === 'email' ? 'email' : 'text'}
-                    placeholder={field.charAt(0).toUpperCase() + field.slice(1)}
-                    required={field !== 'phone'}
-                    onChange={e => setForm(prev => ({ ...prev, [field]: e.target.value }))}
-                    className="w-full bg-white/5 border border-white/10 p-4 text-white placeholder-white/30 outline-none focus:border-primary transition-colors"
-                  />
-                ))}
-                <textarea rows={4} placeholder="Describe your print needs" required
-                  onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
-                  className="w-full bg-white/5 border border-white/10 p-4 text-white placeholder-white/30 outline-none focus:border-primary transition-colors resize-none"
-                />
-              </div>
-              <button type="submit" disabled={loading}
-                className="w-full mt-8 bg-primary text-black py-5 font-black uppercase tracking-widest text-sm hover:brightness-110 transition-all flex justify-center items-center gap-3">
-                {loading ? <Loader2 className="animate-spin" /> : "Initiate Consultation"}
-              </button>
-            </form>
-          )}
-        </div>
+        <h3 className="text-primary font-heading text-3xl font-black mb-2">Order Received</h3>
+        <p className="text-primary/60 max-w-xs">Our desk team will review your specs and send a formal quote shortly.</p>
       </div>
-    </section>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="pebble-card p-8 md:p-12 space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input 
+          type="text" placeholder="Full Name" required 
+          className="w-full bg-white border border-black/5 rounded-2xl px-6 py-4 text-primary outline-none focus:ring-2 focus:ring-accent/20 transition-all"
+          onChange={e => setForm({...form, name: e.target.value})}
+        />
+        <input 
+          type="email" placeholder="Email Address" required 
+          className="w-full bg-white border border-black/5 rounded-2xl px-6 py-4 text-primary outline-none focus:ring-2 focus:ring-accent/20 transition-all"
+          onChange={e => setForm({...form, email: e.target.value})}
+        />
+      </div>
+      <input 
+        type="tel" placeholder="Phone Number (WhatsApp preferred)" required 
+        className="w-full bg-white border border-black/5 rounded-2xl px-6 py-4 text-primary outline-none focus:ring-2 focus:ring-accent/20 transition-all"
+        onChange={e => setForm({...form, phone: e.target.value})}
+      />
+      <textarea 
+        rows={4} placeholder="Project Details (Quantity, Size, Material...)" required 
+        className="w-full bg-white border border-black/5 rounded-2xl px-6 py-4 text-primary outline-none focus:ring-2 focus:ring-accent/20 transition-all"
+        onChange={e => setForm({...form, message: e.target.value})}
+      />
+      <button 
+        type="submit" disabled={loading}
+        className="w-full bg-primary text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-accent transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+      >
+        {loading ? <Loader2 className="animate-spin" /> : <>Send Inquiry <ArrowRight size={20} /></>}
+      </button>
+    </form>
   );
 };
 
-const Footer = () => (
-  <footer className="bg-black py-20 px-6 border-t border-white/5">
-    <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
-      <div className="max-w-sm">
-        <div className="bg-primary px-2 py-1 text-black font-black text-3xl inline-block mb-8">BOMAX</div>
-        <p className="text-white/40 leading-relaxed mb-10">
-          Precision in every print. From bespoke luxury packaging to global brand systems, we define the standard in Lagos.
-        </p>
-        <div className="text-[10px] font-mono tracking-[0.4em] text-primary uppercase">
-          BN 7841896 • Established Excellence
-        </div>
-      </div>
-      
-      <div className="grid grid-cols-2 gap-20">
-        <div>
-          <h4 className="text-white font-black uppercase tracking-tighter mb-8">Navigation</h4>
-          <ul className="space-y-4">
-            {['Home', 'Services', 'Showcase', 'Contact'].map(l => (
-              <li key={l}><a href={`#${l.toLowerCase()}`} className="text-white/40 hover:text-primary transition-colors text-sm uppercase font-bold tracking-widest">{l}</a></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h4 className="text-white font-black uppercase tracking-tighter mb-8">Connect</h4>
-          <ul className="space-y-4">
-            <li><a href="https://wa.me/2348147235952" className="text-white/40 hover:text-primary transition-colors text-sm uppercase font-bold tracking-widest">WhatsApp</a></li>
-            <li><a href="#" className="text-white/40 hover:text-primary transition-colors text-sm uppercase font-bold tracking-widest">Instagram</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div className="max-w-7xl mx-auto mt-20 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-      <p className="text-white/20 text-xs font-mono uppercase tracking-[0.2em]">© {new Date().getFullYear()} BOMAX PRINT. ALL RIGHTS RESERVED.</p>
-      <p className="text-white/20 text-xs font-mono uppercase tracking-[0.2em]">Designed for Precision.</p>
-    </div>
-  </footer>
-);
+// --- Page Layout ---
 
 export default function Home() {
+  const brand = {
+    name: "Bomax Print",
+    tagline: "Packaging Your Success",
+    description: "Lagos' premier destination for high-end custom packaging and precision digital printing solutions, designed to elevate brand identity through tactile excellence.",
+    industry: "services",
+    region: "nigeria",
+    currency: "₦"
+  };
+
+  const products = [
+    { name: "Custom Rigid Gift Box", description: "Hand-crafted luxury boxes with magnetic closures and matte lamination.", price: "₦15,500", img: "https://picsum.photos/seed/bomax1/800/1000" },
+    { name: "Premium Branded Shopping Bags", description: "Heavyweight art paper bags with reinforced rope handles and foil stamping.", price: "₦850", img: "https://picsum.photos/seed/bomax2/800/1000" },
+    { name: "Corporate Brand Manuals", description: "Full-color digital printing on premium 300gsm silk card stock.", price: "₦2,500", img: "https://picsum.photos/seed/bomax3/800/1000" },
+    { name: "Bespoke Event Souvenirs", description: "Curated custom-printed items for high-profile corporate gatherings.", price: "₦12,000", img: "https://picsum.photos/seed/bomax4/800/1000" }
+  ];
+
+  const features = [
+    { title: "Custom Packaging", description: "Tailored structural designs that protect and present your products beautifully.", icon: Package },
+    { title: "Graphic Design", description: "Creative visual identities developed by our expert in-house design studio.", icon: PenTool },
+    { title: "Digital Print", description: "High-fidelity, short-run digital printing with rapid turnaround times.", icon: Printer },
+    { title: "Premium Souvenirs", description: "Memorable brand touchpoints crafted from the finest materials.", icon: Gift }
+  ];
+
+  const revealHero = useScrollReveal();
+  const revealFeatures = useScrollReveal();
+  const revealProducts = useScrollReveal();
+  const revealAbout = useScrollReveal();
+  const revealContact = useScrollReveal();
+
   return (
     <main className="relative">
-      <Nav />
-      <Hero />
-      <Features />
-      <Divider />
-      <Gallery />
-      <About />
-      <Products />
-      <Testimonials />
-      <Contact />
-      <Footer />
+      <Navbar brand={brand} links={[
+        {name: "Home", href: "#hero"},
+        {name: "Specialties", href: "#features"},
+        {name: "Solutions", href: "#products"},
+        {name: "Bulk", href: "#about"},
+        {name: "Order", href: "#contact"}
+      ]} />
+
+      {/* HERO (HR-C) - Asymmetric Split */}
+      <section id="hero" ref={revealHero.ref} className="min-h-screen grid lg:grid-cols-2 items-center bg-primary overflow-hidden">
+        <div className={`px-6 md:px-16 pt-32 pb-16 transition-all duration-1000 ${revealHero.isVisible ? 'opacity-100 skew-y-0 translate-y-0' : 'opacity-0 skew-y-2 translate-y-8'}`}>
+          <p className="text-accent font-black uppercase tracking-[0.4em] mb-6 text-sm">Est. Lagos</p>
+          <h1 className="font-heading text-6xl md:text-8xl font-black leading-[0.9] tracking-tighter mb-8">
+            Packaging <br/> <span className="text-white/20">Your</span> Success
+          </h1>
+          <p className="text-white/50 text-lg md:text-xl max-w-lg mb-10 leading-relaxed font-light">
+            Elevate your brand with Lagos' most sophisticated custom packaging and print solutions. Precision crafted, locally delivered.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-5">
+            <a href="#contact" className="bg-accent text-white px-10 py-5 rounded-full font-black uppercase tracking-widest text-sm hover:scale-105 transition-transform text-center">
+              Start Your Project
+            </a>
+            <a href="#products" className="border border-white/20 text-white px-10 py-5 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-white/5 transition-all text-center">
+              View Catalogue
+            </a>
+          </div>
+          <div className="mt-16 flex gap-12 border-t border-white/5 pt-10">
+            <div>
+              <p className="text-3xl font-black">24hr</p>
+              <p className="text-white/40 text-xs uppercase tracking-widest mt-1">Quote Turnaround</p>
+            </div>
+            <div>
+              <p className="text-3xl font-black">100%</p>
+              <p className="text-white/40 text-xs uppercase tracking-widest mt-1">Customizable</p>
+            </div>
+          </div>
+        </div>
+        <div className={`relative h-[60vh] lg:h-full transition-all duration-1000 delay-300 ${revealHero.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`}>
+          <SafeImage 
+            src="https://images.unsplash.com/photo-1626021407844-508496a3cd10?auto=format&fit=crop&q=80" 
+            alt="Bomax Luxury Packaging" 
+            fill 
+            className="object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/20 to-transparent" />
+        </div>
+      </section>
+
+      {/* FEATURES (F-ICON-GRID) - Soft Pebble Style */}
+      <section id="features" ref={revealFeatures.ref} className="py-24 md:py-32 bg-pebble px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <h2 className="text-primary font-heading text-4xl md:text-6xl font-black mb-4 tracking-tighter uppercase">Our Specialties</h2>
+            <div className="w-20 h-1.5 bg-accent mx-auto" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((f, i) => (
+              <div key={i} 
+                style={{ transitionDelay: `${i * 120}ms` }}
+                className={`pebble-card p-10 hover:-translate-y-2 transition-all duration-700 ${revealFeatures.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-accent mb-6 shadow-sm">
+                  <f.icon size={28} />
+                </div>
+                <h3 className="text-primary font-heading text-xl font-black mb-3">{f.title}</h3>
+                <p className="text-primary/60 text-sm leading-relaxed">{f.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DIVIDER RULE */}
+      <div className="bg-pebble">
+        <div className="max-w-6xl mx-auto py-12 flex items-center gap-8 px-6">
+          <div className="flex-1 h-px bg-black/5" />
+          <span className="text-black/20 font-black text-[10px] uppercase tracking-[0.5em] whitespace-nowrap">Premium Craftsmanship</span>
+          <div className="flex-1 h-px bg-black/5" />
+        </div>
+      </div>
+
+      {/* PRODUCTS (P-EDITORIAL / E-commerce Grid) */}
+      <section id="products" ref={revealProducts.ref} className="py-24 md:py-32 bg-primary px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+              <h2 className="font-heading text-5xl md:text-7xl font-black leading-none mb-4">Featured <br/>Solutions</h2>
+              <p className="text-white/40 uppercase tracking-widest text-xs font-bold">Sharp delivery, nationwide.</p>
+            </div>
+            <a href="#contact" className="group flex items-center gap-3 text-accent font-black uppercase text-sm tracking-widest border-b border-accent/20 pb-2 hover:border-accent transition-all">
+              Request Custom Quote <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+            {products.map((p, i) => (
+              <div key={i} className={`group transition-all duration-700 ${revealProducts.isVisible ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`} style={{ transitionDelay: `${i * 100}ms` }}>
+                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden mb-6 bg-[#222]">
+                  <SafeImage src={p.img} alt={p.name} fill className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" />
+                  <div className="absolute top-4 right-4 bg-accent text-white px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                    {p.price}
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-60" />
+                </div>
+                <h3 className="font-heading text-xl font-black mb-2">{p.name}</h3>
+                <p className="text-white/40 text-xs mb-4 line-clamp-2">{p.description}</p>
+                <a href="#contact" className="block w-full border border-white/10 rounded-2xl py-4 text-center text-xs font-black uppercase tracking-widest hover:bg-white hover:text-primary transition-all">
+                  Get Price Guide
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT / BULK (Horizontal Split with Stats) */}
+      <section id="about" ref={revealAbout.ref} className="py-24 md:py-32 bg-accent/5 px-6 border-y border-white/5">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+          <div className={`transition-all duration-1000 ${revealAbout.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-20'}`}>
+            <h2 className="font-heading text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-none">The Bulk <br/> Advantage</h2>
+            <p className="text-white/60 text-lg md:text-xl leading-relaxed mb-10 font-light">
+              We specialize in scaling your brand footprint. Our Lagos production facility is optimized for volume, offering significant cost-savings on all bulk requirements. Experience the perfect blend of artisanal quality and industrial scale.
+            </p>
+            <div className="grid grid-cols-2 gap-8">
+              {[
+                { n: "30+", l: "Min. Bulk Order", i: Layers },
+                { n: "24hr", l: "Fast Quoting", i: Zap }
+              ].map((s, idx) => (
+                <div key={idx} className="flex gap-4">
+                  <div className="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center text-accent shrink-0">
+                    <s.i size={24} />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-black">{s.n}</p>
+                    <p className="text-white/40 text-[10px] uppercase tracking-widest mt-1 font-bold">{s.l}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className={`grid grid-cols-2 gap-4 transition-all duration-1000 delay-300 ${revealAbout.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-20'}`}>
+            <div className="space-y-4 pt-12">
+              <div className="relative h-64 rounded-3xl overflow-hidden">
+                <SafeImage src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&q=80" alt="Print detail" fill className="object-cover grayscale" />
+              </div>
+              <div className="relative h-48 rounded-3xl overflow-hidden">
+                <SafeImage src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80" alt="Workshop" fill className="object-cover grayscale" />
+              </div>
+            </div>
+            <div className="space-y-4">
+              <div className="relative h-48 rounded-3xl overflow-hidden">
+                <SafeImage src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&q=80" alt="Branding" fill className="object-cover grayscale" />
+              </div>
+              <div className="relative h-64 rounded-3xl overflow-hidden">
+                <SafeImage src="https://images.unsplash.com/photo-1621600411688-4be93cd68504?auto=format&fit=crop&q=80" alt="Packaging" fill className="object-cover grayscale" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT (C1) - The Order Desk */}
+      <section id="contact" ref={revealContact.ref} className="py-24 md:py-32 bg-primary px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.5fr] gap-16 md:gap-24">
+          <div className={`transition-all duration-1000 ${revealContact.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+            <h2 className="font-heading text-5xl md:text-7xl font-black mb-8 leading-none tracking-tighter">The Order <br/>Desk</h2>
+            <p className="text-white/40 text-lg mb-12 max-w-sm">
+              Ready to elevate your tactile brand identity? Fill out the brief below and our packaging experts will get back to you with a formal quote.
+            </p>
+            <div className="space-y-8">
+              <a href="https://wa.me/2348147235952" className="flex items-center gap-5 group">
+                <div className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-white/50 group-hover:bg-accent group-hover:text-white group-hover:border-accent transition-all">
+                  <Phone size={24} />
+                </div>
+                <div>
+                  <p className="text-white/40 text-[10px] uppercase tracking-widest mb-1 font-bold">WhatsApp</p>
+                  <p className="text-xl font-bold">+234 814 723 5952</p>
+                </div>
+              </a>
+              <div className="flex items-center gap-5 group">
+                <div className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-white/50">
+                  <MapPin size={24} />
+                </div>
+                <div>
+                  <p className="text-white/40 text-[10px] uppercase tracking-widest mb-1 font-bold">Lagos Facility</p>
+                  <p className="text-xl font-bold">Lagos, Nigeria</p>
+                </div>
+              </div>
+              <a href="https://instagram.com/@bomax_print" className="flex items-center gap-5 group">
+                <div className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-white/50 group-hover:bg-[#E4405F] group-hover:text-white group-hover:border-[#E4405F] transition-all">
+                  <Instagram size={24} />
+                </div>
+                <div>
+                  <p className="text-white/40 text-[10px] uppercase tracking-widest mb-1 font-bold">Portfolio</p>
+                  <p className="text-xl font-bold">@bomax_print</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div className={`transition-all duration-1000 delay-300 ${revealContact.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+            <ContactForm accent="#C2185B" />
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-[#0f0f0f] pt-24 pb-12 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+            <div className="lg:col-span-2">
+              <div className="flex items-center gap-2 mb-8">
+                <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center font-black text-white text-2xl">B</div>
+                <span className="font-heading font-black text-3xl uppercase tracking-tighter">{brand.name}</span>
+              </div>
+              <p className="text-white/30 text-lg max-w-sm mb-8 leading-relaxed">
+                Precision digital printing and premium custom packaging solutions based in Lagos, Nigeria. Elevating brands since inception.
+              </p>
+              <div className="flex gap-4">
+                <a href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:bg-accent hover:text-white hover:border-accent transition-all">
+                  <Instagram size={18} />
+                </a>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-heading font-black uppercase text-xs tracking-[0.2em] mb-8 text-white">Quick Links</h4>
+              <ul className="space-y-4">
+                {["Home", "Categories", "Shop", "Bulk Orders", "Order Desk"].map(link => (
+                  <li key={link}><a href={`#${link.toLowerCase().replace(' ', '')}`} className="text-white/40 hover:text-accent text-sm font-medium transition-colors">{link}</a></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-heading font-black uppercase text-xs tracking-[0.2em] mb-8 text-white">Contact Info</h4>
+              <ul className="space-y-4 text-white/40 text-sm">
+                <li className="flex items-start gap-3"><MapPin size={16} className="shrink-0 mt-0.5 text-accent" /> Lagos, Nigeria</li>
+                <li className="flex items-start gap-3"><Phone size={16} className="shrink-0 mt-0.5 text-accent" /> +234 814 723 5952</li>
+              </ul>
+            </div>
+          </div>
+          <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-white/20 text-xs font-bold uppercase tracking-widest">
+              &copy; {new Date().getFullYear()} {brand.name}. All rights reserved.
+            </p>
+            <p className="text-white/10 text-[10px] font-bold uppercase tracking-widest">
+              Design by The Architect
+            </p>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
